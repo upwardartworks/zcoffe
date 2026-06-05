@@ -1,29 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import App from "@/App";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Grind — The Maximalist Collage" },
+      { name: "description", content: "Grind Coffee Co. — a maximalist collage of beans, brews, and stories." },
+      { property: "og:title", content: "Grind — The Maximalist Collage" },
+      { property: "og:description", content: "Grind Coffee Co. — a maximalist collage of beans, brews, and stories." },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <App />;
 }
