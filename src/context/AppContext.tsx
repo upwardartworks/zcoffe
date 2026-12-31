@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Product, CartItem, Page, BlogPost, CheckoutDetails } from '../types';
+import { Product, CartItem, Page, BlogPost } from '../types';
 import { PRODUCTS } from '../data';
 
 interface AppContextProps {
@@ -12,8 +12,6 @@ interface AppContextProps {
   removeFromCart: (productId: string, grindSize: string) => void;
   updateCartQuantity: (productId: string, grindSize: string, q: number) => void;
   clearCart: () => void;
-  checkoutDetails: CheckoutDetails;
-  updateCheckoutDetails: (details: Partial<CheckoutDetails>) => void;
   selectedPost: BlogPost | null;
   setSelectedPost: (post: BlogPost | null) => void;
   selectedQuickViewProduct: Product | null;
@@ -23,19 +21,6 @@ interface AppContextProps {
   handleTileMidpoint: () => void;
   handleTileComplete: () => void;
 }
-
-const defaultCheckout: CheckoutDetails = {
-  fullName: '',
-  address: '',
-  city: '',
-  postalCode: '',
-  country: '',
-  email: '',
-  cardName: '',
-  cardNumber: '',
-  expiry: '',
-  cvv: '',
-};
 
 const AppContext = createContext<AppContextProps | undefined>(undefined);
 
@@ -47,7 +32,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [activeProductId, setActiveProductId] = useState<string>(PRODUCTS[0].id);
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [checkoutDetails, setCheckoutDetails] = useState<CheckoutDetails>(defaultCheckout);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [selectedQuickViewProduct, setSelectedQuickViewProduct] = useState<Product | null>(null);
 
@@ -61,6 +45,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const handleTileMidpoint = () => {
     if (targetPage) {
       setCurrentPageState(targetPage);
+      window.scrollTo(0, 0);
     }
   };
 
@@ -74,7 +59,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       const stored = localStorage.getItem('grind_cart');
       if (stored) {
-        setCart(JSON.parse(stored));
+        const items: unknown = JSON.parse(stored);
+        if (Array.isArray(items)) {
+          setCart(items.flatMap(item => {
+            const product = PRODUCTS.find(p => p.id === item?.product?.id);
+            return product && Number.isSafeInteger(item.quantity) && item.quantity > 0 &&
+              typeof item.grindSize === 'string'
+              ? [{ product, quantity: item.quantity, grindSize: item.grindSize }] : [];
+          }));
+        }
       }
     } catch (e) {
       console.error('Error loading cart', e);
@@ -96,7 +89,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
     if (existingIndex > -1) {
       const updated = [...cart];
-      updated[existingIndex].quantity += quantity;
+      updated[existingIndex] = { ...updated[existingIndex], quantity: updated[existingIndex].quantity + quantity };
       saveCart(updated);
     } else {
       saveCart([...cart, { product, quantity, grindSize }]);
@@ -126,11 +119,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const clearCart = () => {
     saveCart([]);
-    setCheckoutDetails(defaultCheckout);
-  };
-
-  const updateCheckoutDetails = (details: Partial<CheckoutDetails>) => {
-    setCheckoutDetails((prev) => ({ ...prev, ...details }));
   };
 
   return (
@@ -145,8 +133,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         removeFromCart,
         updateCartQuantity,
         clearCart,
-        checkoutDetails,
-        updateCheckoutDetails,
         selectedPost,
         setSelectedPost,
         selectedQuickViewProduct,

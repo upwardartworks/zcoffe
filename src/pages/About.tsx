@@ -181,22 +181,22 @@ export const About: React.FC = () => {
               {/* Brazil Node */}
               <circle cx="280" cy="240" r="6" fill="#C9A227" className="animate-ping" />
               <circle cx="280" cy="240" r="4" fill="#C9A227" />
-              <text x="290" y="244" fill="#C9A227" font-family="monospace" font-size="8">BRAZIL (GOLDEN)</text>
+              <text x="290" y="244" fill="#C9A227" fontFamily="monospace" fontSize="8">BRAZIL (GOLDEN)</text>
 
               {/* Colombia Node */}
               <circle cx="210" cy="210" r="6" fill="#D4652A" className="animate-ping" />
               <circle cx="210" cy="210" r="4" fill="#D4652A" />
-              <text x="220" y="214" fill="#D4652A" font-family="monospace" font-size="8">COLOMBIA (MAJESTY)</text>
+              <text x="220" y="214" fill="#D4652A" fontFamily="monospace" fontSize="8">COLOMBIA (MAJESTY)</text>
 
               {/* Ethiopia Node */}
               <circle cx="480" cy="190" r="6" fill="#D4652A" className="animate-ping" />
               <circle cx="480" cy="190" r="4" fill="#D4652A" />
-              <text x="490" y="194" fill="#D4652A" font-family="monospace" font-size="8">ETHIOPIA (SATORI)</text>
+              <text x="490" y="194" fill="#D4652A" fontFamily="monospace" fontSize="8">ETHIOPIA (SATORI)</text>
 
               {/* London Target Node */}
               <circle cx="390" cy="100" r="8" fill="#FFF" className="animate-pulse" />
               <circle cx="390" cy="100" r="5" fill="#C9A227" />
-              <text x="402" y="104" fill="#FFF" font-family="monospace" font-size="9" font-weight="bold">LONDON HQ (ROAST)</text>
+              <text x="402" y="104" fill="#FFF" fontFamily="monospace" fontSize="9" fontWeight="bold">LONDON HQ (ROAST)</text>
 
               {/* Dotted laser routes with animated strokes */}
               <path 

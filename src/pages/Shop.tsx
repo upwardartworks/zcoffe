@@ -117,9 +117,9 @@ export const Shop: React.FC = () => {
 
       {/* QUICK VIEW POPUP MODAL */}
       {selectedQuickViewProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2B1810]/70 backdrop-blur-xs">
+        <div className="fixed inset-0 z-[60] flex overflow-y-auto items-start justify-center p-4 py-10 bg-[#2B1810]/70 backdrop-blur-xs">
           <div 
-            className="w-full max-w-2xl bg-kraft-paper text-[#2B1810] p-6 rounded-sm border-4 border-[#2B1810] shadow-[10px_10px_0px_#2B1810] relative animate-bouncy-entrance"
+            className="w-full max-w-2xl my-auto bg-kraft-paper text-[#2B1810] p-6 rounded-sm border-4 border-[#2B1810] shadow-[10px_10px_0px_#2B1810] relative animate-bouncy-entrance"
             style={{
               backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M0 0h80v80H0z' fill='none'/%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(43,24,16,0.05)'/%3E%3C/svg%3E\")"
             }}
@@ -130,7 +130,7 @@ export const Shop: React.FC = () => {
             </div>
 
             <button 
-              onClick={() => setSelectedQuickViewProduct(null)}
+              aria-label="Close quick view" onClick={() => setSelectedQuickViewProduct(null)}
               className="absolute top-4 right-4 p-1.5 border-2 border-[#2B1810] hover:bg-[#D4652A] hover:text-white transition-all bg-[#F5E6C8] shadow-[2px_2px_0px_#2B1810]"
             >
               <X size={18} />
@@ -189,9 +189,9 @@ export const Shop: React.FC = () => {
 
                 {/* Add To Cart Selector */}
                 <div className="pt-2 space-y-2">
-                  <span className="font-oswald text-xs font-bold tracking-widest block text-[#2B1810]">CHOOSE WATER ADAPTER SIZE:</span>
-                  <div className="grid grid-cols-3 gap-2">
-                    {['Whole Bean', 'Espresso', 'Filter'].map((size) => (
+                  <span className="font-oswald text-xs font-bold tracking-widest block text-[#2B1810]">CHOOSE A GRIND TO ADD TO CART:</span>
+                  <div className="grid grid-cols-2 gap-2">
+                    {['Whole Bean', 'Espresso', 'Filter', 'French Press'].map((size) => (
                       <button
                         key={size}
                         onClick={() => handleQuickViewAdd(selectedQuickViewProduct, size)}
@@ -343,7 +343,7 @@ const ShopCard: React.FC<ShopCardProps> = ({ product, sizeClass, texClass, isFea
       </div>
 
       {/* QUICK VIEW & DETAILS HOVER COllISION PANEL */}
-      <div className="absolute bottom-4 left-6 right-6 flex space-x-2.5 z-10 transform translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+      <div className="relative mt-4 flex space-x-2.5 z-10">
         <button 
           onClick={(e) => {
             e.stopPropagation();
@@ -352,7 +352,7 @@ const ShopCard: React.FC<ShopCardProps> = ({ product, sizeClass, texClass, isFea
           className="flex-1 bg-[#FAF4E8] text-[#2B1810] py-2 px-3 hover:bg-[#C9A227] hover:text-[#2B1810] font-oswald text-xs font-bold tracking-wider uppercase border-2 border-[#2B1810] shadow-[2px_2px_0px_#2B1810] flex items-center justify-center space-x-1.5 cursor-pointer"
         >
           <Eye size={12} />
-          <span>QUICK SECTOR SCAN</span>
+          <span>QUICK VIEW</span>
         </button>
 
         <button 
@@ -363,7 +363,7 @@ const ShopCard: React.FC<ShopCardProps> = ({ product, sizeClass, texClass, isFea
           className="flex-1 bg-[#D4652A] text-white py-2 px-3 hover:bg-[#2B1810] font-oswald text-xs font-bold tracking-wider uppercase border-2 border-[#2B1810] shadow-[2px_2px_0px_#2B1810] flex items-center justify-center space-x-1.5 cursor-pointer"
         >
           <ShoppingBag size={12} />
-          <span>STORY DETAIL</span>
+          <span>DETAILS</span>
         </button>
       </div>
 

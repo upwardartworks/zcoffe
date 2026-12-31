@@ -17,7 +17,7 @@ export const Header: React.FC<{ onOpenCart: () => void }> = ({ onOpenCart }) => 
   ];
 
   return (
-    <header className="relative z-50 bg-[#2B1810] border-b-4 border-[#D4652A] text-[#F5E6C8] px-4 md:px-8 py-4 shadow-xl overflow-visible">
+    <header className="relative z-40 bg-[#2B1810] border-b-4 border-[#D4652A] text-[#F5E6C8] px-4 md:px-8 py-4 shadow-xl overflow-visible">
       {/* Visual background details resembling coffee sack prints */}
       <div className="absolute top-0 right-0 left-0 bottom-0 pointer-events-none opacity-5 mix-blend-color-dodge bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22 viewBox=%220%22%3E%3Cpath d=%22M0 0h20v20H0z%22 fill=%22%23000%22/%3E%3C/svg%3E')] bg-repeat" />
 
@@ -45,13 +45,13 @@ export const Header: React.FC<{ onOpenCart: () => void }> = ({ onOpenCart }) => 
             </span>
           </div>
 
-          <span className="hidden md:inline-block font-marker text-[#C9A227] text-md ml-4 rotate-3 drop-shadow">
+          <span className="hidden xl:inline-block font-marker text-[#C9A227] text-md ml-4 rotate-3 drop-shadow">
             Maximalist Roast!
           </span>
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-8">
+        <nav className="hidden lg:flex items-center space-x-6">
           {navigationItems.map((item) => {
             const isActive = currentPage === item.page;
             return (
@@ -91,7 +91,7 @@ export const Header: React.FC<{ onOpenCart: () => void }> = ({ onOpenCart }) => 
         {/* Actions Zone: Cart Trigger adorned with Coffee tags */}
         <div className="flex items-center space-x-4">
           <button
-            onClick={onOpenCart}
+            aria-label={`Open cart, ${cartItemCount} items`} onClick={onOpenCart}
             className="group relative bg-[#F5E6C8] text-[#2B1810] px-4 py-2 flex items-center space-x-2 border-2 border-[#D4652A] shadow-[4px_4px_0px_#C9A227] hover:shadow-[1px_1px_0px_#C9A227] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-300 rotate-[1.5deg]"
           >
             {/* Ink postmark details */}
@@ -100,13 +100,13 @@ export const Header: React.FC<{ onOpenCart: () => void }> = ({ onOpenCart }) => 
             </div>
             
             <ShoppingCart size={18} className="text-[#D4652A]" />
-            <span className="font-mono text-xs font-bold tracking-tighter">RECEIPT DETAILED</span>
+            <span className="font-mono text-xs font-bold tracking-tighter">CART</span>
           </button>
 
           {/* Mobile hamburger menu */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden bg-[#D4652A] text-[#F5E6C8] p-2 border-2 border-[#F5E6C8] rounded focus:outline-none"
+            aria-label="Toggle navigation" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden bg-[#D4652A] text-[#F5E6C8] p-2 border-2 border-[#F5E6C8] rounded focus:outline-none"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -115,7 +115,7 @@ export const Header: React.FC<{ onOpenCart: () => void }> = ({ onOpenCart }) => 
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="absolute top-[100%] left-0 right-0 bg-[#2B1810] border-b-4 border-[#C9A227] text-[#F5E6C8] p-6 z-40 md:hidden flex flex-col space-y-4 shadow-2xl animate-fade-in-down">
+        <div className="absolute top-[100%] left-0 right-0 bg-[#2B1810] border-b-4 border-[#C9A227] text-[#F5E6C8] p-6 z-40 lg:hidden flex flex-col space-y-4 shadow-2xl animate-fade-in-down">
           {navigationItems.map((item) => {
             const isActive = currentPage === item.page;
             return (

@@ -8,7 +8,7 @@ export const Journal: React.FC = () => {
   const { selectedPost, setSelectedPost } = useApp();
   const [activeCategory, setActiveCategory] = useState<string>('ALL');
 
-  const categories = ['ALL', 'EXTRACTION MINDSET', 'ORIGIN JETS', 'MANIFESTO', 'THERMODYNAMICS'];
+  const categories = ['ALL', ...new Set(BLOG_POSTS.map(post => post.category))];
 
   const filteredPosts = BLOG_POSTS.filter((post) => {
     if (activeCategory === 'ALL') return true;
@@ -91,11 +91,11 @@ export const Journal: React.FC = () => {
           {/* Stitch-bordered Category Patches */}
           <div className="flex flex-wrap gap-3 justify-center">
             {categories.map((cat) => {
-              const isSel = activeCategory === (cat === 'ALL' ? 'ALL' : cat);
+              const isSel = activeCategory === cat;
               return (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(cat === 'ALL' ? 'all' : cat)}
+                  onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 font-oswald text-xs tracking-widest uppercase font-bold relative border-2 border-dashed ${
                     isSel 
                       ? 'bg-[#2B1810] text-[#F5E6C8] border-[#2B1810] scale-105' 
@@ -128,7 +128,9 @@ export const Journal: React.FC = () => {
               return (
                 <div 
                   key={post.id}
-                  onClick={() => setSelectedPost(post)}
+                  role="button" tabIndex={0} aria-label={post.title}
+                  onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.currentTarget.click(); } }}
+                  onClick={() => { setSelectedPost(post); window.scrollTo(0, 0); }}
                   className={`${cellTex} ${post.coffeeStain ? 'bg-coffee-rings' : ''} border-2 border-[#2B1810] p-6 pb-10 shadow-lg relative cursor-pointer select-none md:hover:scale-103 duration-300 transform`}
                   style={{
                     transform: `rotate(${rotDeg}deg)`

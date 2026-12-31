@@ -44,7 +44,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
               <p className="font-mono text-xs text-[#2B1810]/70">RECEIPT ID: #GR-{Math.floor(subtotal * 123)}</p>
             </div>
             <button 
-              onClick={onClose}
+              aria-label="Close cart" onClick={onClose}
               className="p-1 hover:bg-[#2B1810]/10 rounded border border-[#2B1810]/30 mr-2"
             >
               <X size={20} />
@@ -124,7 +124,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                         {/* Mechanical Counter quantities layout */}
                         <div className="flex items-center border border-[#2B1810] bg-[#FAF4E8] rounded overflow-hidden shadow-sm">
                           <button
-                            onClick={() => updateCartQuantity(item.product.id, item.grindSize, item.quantity - 1)}
+                            aria-label="Decrease quantity" onClick={() => updateCartQuantity(item.product.id, item.grindSize, item.quantity - 1)}
                             className="bg-[#2B1810]/5 hover:bg-[#2B1810]/15 px-2 py-1 text-xs font-bold transition-colors"
                           >
                             <Minus size={11} />
@@ -136,7 +136,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                           </div>
 
                           <button
-                            onClick={() => updateCartQuantity(item.product.id, item.grindSize, item.quantity + 1)}
+                            aria-label="Increase quantity" onClick={() => updateCartQuantity(item.product.id, item.grindSize, item.quantity + 1)}
                             className="bg-[#2B1810]/5 hover:bg-[#2B1810]/15 px-2 py-1 text-xs font-bold transition-colors"
                           >
                             <Plus size={11} />
@@ -153,7 +153,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                           </span>
 
                           <button
-                            onClick={() => removeFromCart(item.product.id, item.grindSize)}
+                            aria-label="Remove from cart" onClick={() => removeFromCart(item.product.id, item.grindSize)}
                             className="text-red-700 hover:text-red-900 duration-150 p-1"
                           >
                             <Trash2 size={13} />
@@ -184,10 +184,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
               </div>
               <div className="flex justify-between text-[#F5E6C8]/70">
                 <span>ESTIMATED FREIGHT</span>
-                <span>{isFreeShipping ? 'FREE EXPRESS' : '$4.95'}</span>
+                <span>{!cart.length ? '$0.00' : isFreeShipping ? 'FREE EXPRESS' : '$4.95'}</span>
               </div>
               <div className="border-t border-[#F5E6C8]/20 my-2 pt-2 flex justify-between text-base font-bold text-[#C9A227]">
-                <span>TOTAL DUE</span>
+                <span>DEMO TOTAL</span>
                 <span>${(subtotal + (isFreeShipping || cart.length === 0 ? 0 : 4.95)).toFixed(2)}</span>
               </div>
             </div>
@@ -197,7 +197,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
               disabled={cart.length === 0}
               className="w-full bg-[#D4652A] text-white disabled:bg-gray-500 hover:bg-[#c3501a] transition-all py-3 border-2 border-[#F5E6C8] uppercase font-oswald text-sm font-bold tracking-widest relative group cursor-pointer disabled:cursor-not-allowed shadow-[0px_0px_15px_rgba(212,101,42,0.4)] hover:shadow-[0px_0px_25px_rgba(212,101,42,0.7)] animate-pulse-slow"
             >
-              SECURE LEDGER CHECKOUT →
+              DEMO CHECKOUT →
             </button>
           </div>
 

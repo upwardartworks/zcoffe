@@ -541,16 +541,16 @@ export const ProductDetail: React.FC = () => {
                 ref={modelCanvasRef}
                 width={400}
                 height={350}
-                onMouseDown={handleMouseDown}
-                onMouseMove={handleMouseMove}
-                onMouseUp={handleMouseUpOrLeave}
-                onMouseLeave={handleMouseUpOrLeave}
-                className="cursor-grab active:cursor-grabbing w-full max-w-[400px]"
+                onPointerDown={handleMouseDown}
+                onPointerMove={handleMouseMove}
+                onPointerUp={handleMouseUpOrLeave}
+                onPointerLeave={handleMouseUpOrLeave} onPointerCancel={handleMouseUpOrLeave}
+                className="touch-pan-y cursor-grab active:cursor-grabbing w-full max-w-[400px]"
               />
 
               <div className="absolute bottom-3 right-3 bg-white/90 border border-[#2B1810] px-2.5 py-1 flex items-center space-x-1.5 font-mono text-[9px] text-[#2B1810] shadow-sm select-none">
                 <RotateCcw size={10} className="animate-spin text-orange-grind" style={{ animationDuration: '3s' }} />
-                <span>CLICK & DRAG TO DISCOVER (360°)</span>
+                <span>DRAG TO DISCOVER (360°)</span>
               </div>
             </div>
 
@@ -598,7 +598,7 @@ export const ProductDetail: React.FC = () => {
             {/* Grind selector */}
             <div className="space-y-3 mb-6">
               <span className="font-oswald text-xs tracking-widest font-bold text-[#2B1810] block">
-                ADAPT EXTRACTION PORTS (GRIND SIZE):
+                CHOOSE GRIND SIZE:
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {['Whole Bean', 'Espresso', 'Filter', 'French Press'].map((size) => {
@@ -623,7 +623,7 @@ export const ProductDetail: React.FC = () => {
             {/* Quantity select */}
             <div className="flex items-center space-x-4 mb-6">
               <span className="font-oswald text-xs tracking-widest font-bold text-[#2B1810]">
-                BAG VOLUME QUANTITY:
+                QUANTITY:
               </span>
               <div className="flex items-center border-2 border-[#2B1810] bg-white rounded overflow-hidden">
                 <button 
@@ -648,7 +648,7 @@ export const ProductDetail: React.FC = () => {
               className="w-full bg-[#D4652A] text-white py-4 border-2 border-[#FAF4E8] outline-2 outline-[#2B1810] shadow-[4px_4px_0px_#2B1810] transition-all hover:bg-espresso-grind font-slab text-base tracking-widest uppercase flex items-center justify-center space-x-3 cursor-pointer group active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
             >
               <Coffee className="text-white group-hover:scale-125 duration-150 animate-bounce" />
-              <span>BAG COFFEE CHERRIES NOW</span>
+              <span>ADD TO CART</span>
             </button>
           </div>
 
@@ -711,7 +711,7 @@ export const ProductDetail: React.FC = () => {
                       <g 
                         key={seg.key}
                         className="cursor-pointer"
-                        onMouseEnter={() => setHoveredFlavor(seg.key)}
+                        onClick={() => setHoveredFlavor(seg.key)} onMouseEnter={() => setHoveredFlavor(seg.key)}
                         onMouseLeave={() => setHoveredFlavor(null)}
                       >
                         <circle 
@@ -743,7 +743,7 @@ export const ProductDetail: React.FC = () => {
                   return (
                     <div 
                       key={seg.key}
-                      onMouseEnter={() => setHoveredFlavor(seg.key)}
+                      onClick={() => setHoveredFlavor(seg.key)} onMouseEnter={() => setHoveredFlavor(seg.key)}
                       onMouseLeave={() => setHoveredFlavor(null)}
                       className={`p-2 border rounded transition-all duration-200 cursor-pointer ${
                         isHovered 

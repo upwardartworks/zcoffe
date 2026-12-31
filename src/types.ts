@@ -49,19 +49,3 @@ export interface BlogPost {
 }
 
 export type Page = 'home' | 'shop' | 'detail' | 'about' | 'journal' | 'checkout';
-
-export interface CheckoutDetails {
-  // Postcard Address info
-  fullName: string;
-  address: string;
-  city: string;
-  postalCode: string;
-  country: string;
-  email: string;
-  
-  // Ledger Payment info
-  cardName: string;
-  cardNumber: string;
-  expiry: string;
-  cvv: string;
-}

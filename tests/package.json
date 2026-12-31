@@ -1,0 +1,8 @@
+{
+  "name": "zcoffe-flow-checks",
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.27.7",
+    "jsdom": "31.3.0"
+  }
+}

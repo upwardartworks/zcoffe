@@ -25,6 +25,9 @@ export const MainLayout: React.FC = () => {
         onComplete={handleTileComplete}
       />
 
+      <div className="bg-[#F5E6C8] text-[#2B1810] py-1.5 px-3 text-center font-mono text-xs font-bold">
+        Portfolio demo · No real orders or payments
+      </div>
       {/* Primary Header */}
       <Header onOpenCart={() => setCartOpen(true)} />
 
