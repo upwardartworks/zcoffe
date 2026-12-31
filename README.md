@@ -1,6 +1,8 @@
 # zcoffe · Grind Coffee Co.
 
-A coffee storefront that borrows its visual language from print. Torn photographs, kraft paper, postmarks and a receipt-style cart carry the design from the first scroll to checkout.
+A coffee storefront that borrows its visual language from print. Layered photographs, kraft paper, postmarks and a receipt-style cart carry the design from the first scroll to checkout.
+
+![Grind Coffee Co. homepage with oversized type, postage stamps and coffee photography on an orange paper background](docs/grind-storefront.png)
 
 ## Try the shopping flow
 
