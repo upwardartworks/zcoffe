@@ -1,12 +1,12 @@
 {
-  "name": "zcoffe | Grind Coffee Co.",
+  "name": "zcoffe | Zambian Coffee",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:6.0-24-bookworm",
   "remoteUser": "node",
   "postCreateCommand": "npm run setup",
   "forwardPorts": [8080],
   "portsAttributes": {
     "8080": {
-      "label": "Grind storefront",
+      "label": "ZCOFFE field guide",
       "onAutoForward": "notify"
     }
   }

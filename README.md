@@ -1,29 +1,26 @@
-# zcoffe · Grind Coffee Co.
+# ZCOFFE · A field guide to Zambian coffee
 
-A coffee storefront that borrows its visual language from print. Layered photographs, kraft paper, postmarks and a receipt-style cart carry the design from the first scroll to checkout.
+**[Explore the live guide](https://zcoffe-demo.lovable.app)** · [Contribute](CONTRIBUTING.md) · [Open in Codespaces](https://codespaces.new/upwardartworks/zcoffe)
 
-![Grind Coffee Co. homepage with oversized type, postage stamps and coffee photography on an orange paper background](docs/grind-storefront.png)
+Follow Zambia’s coffee history from the early plantings at Chilanga and Mbala to the growers of Nakonde, the northern estates and the farms around Munali Pass.
 
-## Try the shopping flow
+- **Estates:** explore seven profiles. Turn an illustrated coffee pouch by dragging, swiping, using the arrow keys or choosing a side. A CSS model is available without WebGL 2.
+- **Flavour wheel:** compare 16 published tasting accounts. Select a cup and a note. Slice sizes are equal because these are descriptions, not measured scores. The Luombe examples are explicitly multi-estate blends.
+- **About:** choose a location on a map of Zambia, follow a link to an estate or explore the historical timeline.
+- **Journal:** read four short, sourced stories and filter them by subject.
 
-1. **Find a roast.** Filter the shop by roast or explore the experimental releases. Open a quick view to compare coffees without leaving the shelf.
-2. **Explore the flavour.** Open Satori Blend and compare its tasting notes with the flavour wheel. Pick whole bean, espresso, filter or French press.
-3. **Check the cart.** Add the same blend in two grinds. Each gets its own line on the receipt. Refresh the page and the cart stays in this browser.
+The guide is educational and independent. The bag designs are original illustrations. Photographs provide atmosphere, not verification of where a plant was grown. This is a curated selection, not an exhaustive national register.
 
-Checkout is a front-end demonstration. It uses sample details and accepts no address or payment input. No order is sent.
+## Evidence and geography
 
-## Inside the project
-
-| Area | Design and implementation |
-| --- | --- |
-| [Home](src/pages/Home.tsx) | Layered photographs and paper textures move at different speeds as the pointer moves. |
-| [Transitions](src/components/TileWipe.tsx) | A checkerboard wipe covers the change between views. |
-| [Product detail](src/pages/ProductDetail.tsx) | Tasting notes, origin and a flavour wheel sit alongside the grind selector. |
-| [Cart state](src/context/AppContext.tsx) | React context tracks each product and grind combination. Local storage keeps the cart between visits. |
+- [Growing Coffee in Zambia](https://prospero.co.zm/app/uploads/2024/06/Growing-Coffee-In-Zambia.pdf) documents early planting, the Ikumi cooperative and the Coffee I and II projects. Early planting predates the 1970s estate expansion.
+- [University of Zambia](https://dspace.unza.zm/handle/123456789/5543) covers Kateshi and Ngoli. [Northern Coffee Corporation’s 2020 guide](https://www.olamspecialtycoffee.com/media/mageworx/downloads/attachment/file/z/a/zambia_nccl_2020_estates_a5_booklet.pdf) describes five estates. Elevations, varieties and harvest windows refer to that guide, not current output.
+- [Munali Coffee](https://www.munalicoffee.com/mubuyu-farm/) describes Mubuyu. [Mount Sunzu](https://mountsunzu.com/) and [Algrano](https://algrano.com/origins/zambia) document Mount Sunzu’s work. Each tasting account links to its own source in [cups.ts](src/cups.ts).
+- [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) 1:10m Admin 0, v5.1.1, public domain. Zambia outline simplified to 0.008° and projected for the SVG. [GeoNames Zambia](https://download.geonames.org/export/dump/ZM.zip), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): five town or landmark coordinates, projected and labelled in [zambia.ts](src/zambia.ts). They are not surveyed farm entrances or delivery routes.
 
 ## Start building
 
-Use the editor you prefer. The storefront runs without a Lovable account, a database or payment credentials. It uses React, TypeScript, TanStack Start, Vite and Tailwind CSS.
+Use the editor you prefer. The guide runs without a Lovable account, a database or API keys. It uses React, TypeScript, TanStack Start, Vite, Three.js and Tailwind CSS.
 
 ### In your browser
 

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ZCOFFE • Layout review</title>
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5ead6;
+        color: #2b1810;
+        font:
+          15px system-ui,
+          sans-serif;
+      }
+      header {
+        background: #2b1810;
+        color: #f5ead6;
+        padding: 14px 3vw;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      strong {
+        letter-spacing: 2px;
+      }
+      a {
+        color: inherit;
+        margin-left: auto;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px;
+        border: 1px solid #f5ead688;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+      }
+      button[aria-pressed="true"] {
+        background: #f5ead6;
+        color: #2b1810;
+      }
+      main {
+        padding: 16px;
+        overflow: auto;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        background: white;
+        margin: auto;
+        box-shadow: 0 3px 12px #2b181033;
+      }
+      p {
+        margin: 0;
+        padding: 10px 3vw;
+        color: #5a382a;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>ZCOFFE</strong> Layout review
+      <nav aria-label="Preview dimensions">
+        <button data-size="390,844" aria-pressed="true">Phone · 390</button>
+        <button data-size="768,1024" aria-pressed="false">Tablet · 768</button>
+        <button data-size="1280,800" aria-pressed="false">Desktop · 1280</button>
+      </nav>
+      <a href="/">Open guide ↗</a>
+    </header>
+    <p>
+      Change the frame width without leaving the page you’re reviewing. This previews layout only,
+      not device hardware.
+    </p>
+    <main><iframe title="ZCOFFE field guide" src="/" width="390" height="844"></iframe></main>
+    <script>
+      const frame = document.querySelector("iframe"),
+        buttons = document.querySelectorAll("button");
+      buttons.forEach(
+        (button) =>
+          (button.onclick = () => {
+            const [w, h] = button.dataset.size.split(",");
+            frame.width = w;
+            frame.height = h;
+            buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          }),
+      );
+    </script>
+  </body>
+</html>

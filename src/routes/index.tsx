@@ -4,10 +4,18 @@ import App from "@/App";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Grind — The Maximalist Collage" },
-      { name: "description", content: "Grind Coffee Co. — a maximalist collage of beans, brews, and stories." },
-      { property: "og:title", content: "Grind — The Maximalist Collage" },
-      { property: "og:description", content: "Grind Coffee Co. — a maximalist collage of beans, brews, and stories." },
+      { title: "ZCOFFE | Zambian coffee origins" },
+      {
+        name: "description",
+        content:
+          "Explore Zambia’s coffee estates, history and growing regions through an interactive map and field notes.",
+      },
+      { property: "og:title", content: "ZCOFFE | Zambian coffee origins" },
+      {
+        property: "og:description",
+        content:
+          "Explore Zambia’s coffee estates, history and growing regions through an interactive map and field notes.",
+      },
     ],
   }),
   component: Index,
